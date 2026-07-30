@@ -1,20 +1,13 @@
 import pandas as pd
-import mysql.connector
-
+import os
 
 def load_data():
 
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Your_Password",
-        database="supply_chain"
+    file_path = os.path.join(
+        os.path.dirname(__file__),
+        "products.csv"
     )
 
-    query = "SELECT * FROM products"
-
-    df = pd.read_sql(query, connection)
-
-    connection.close()
+    df = pd.read_csv(file_path)
 
     return df
